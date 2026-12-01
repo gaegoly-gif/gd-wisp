@@ -1,0 +1,32 @@
+# Geometry Dash Wisp relay - everything in one file.
+# Works on Render (free web service, Docker). Add only this file, named "Dockerfile",
+# to a GitHub repository and connect it on render.com.
+# It installs the Wisp server and writes server.mjs, which only allows
+# Geometry Dash / RobTop servers and song hosts.
+FROM node:22-alpine
+WORKDIR /app
+RUN npm init -y >/dev/null && npm install --omit=dev --no-audit --no-fund @mercuryworkshop/wisp-js@^0.5.4
+RUN printf '%s' \
+  'Ly8gV2lzcCByZWxheSBmb3IgdGhlIEdlb21ldHJ5IERhc2ggd2ViIHBvcnQuCi8vIE9ubHkgbGV0' \
+  'cyB0aGUgZ2FtZSByZWFjaCBHZW9tZXRyeSBEYXNoIC8gUm9iVG9wIHNlcnZlcnMgYW5kIHRoZSBz' \
+  'b25nIGhvc3RzLAovLyBzbyBpdCBjYW4ndCBiZSB1c2VkIGFzIGEgZ2VuZXJhbC1wdXJwb3NlIHBy' \
+  'b3h5LgppbXBvcnQgaHR0cCBmcm9tICJub2RlOmh0dHAiOwppbXBvcnQgeyBzZXJ2ZXIgYXMgd2lz' \
+  'cCB9IGZyb20gIkBtZXJjdXJ5d29ya3Nob3Avd2lzcC1qcy9zZXJ2ZXIiOwoKd2lzcC5vcHRpb25z' \
+  'Lmhvc3RuYW1lX3doaXRlbGlzdCA9IFsKICAvKF58XC4pYm9vbWxpbmdzXC5jb20kLywKICAvKF58' \
+  'XC4pcm9idG9wZ2FtZXNcLihjb218b3JnfG5ldCkkLywKICAvKF58XC4pbmV3Z3JvdW5kc1wuY29t' \
+  'JC8sCiAgLyhefFwuKW5nZmlsZXNcLmNvbSQvLAogIC9eZ2VvbWV0cnlkYXNoW2EtejAtOS1dKlwu' \
+  'Yi1jZG5cLm5ldCQvLApdOwp3aXNwLm9wdGlvbnMucG9ydF93aGl0ZWxpc3QgPSBbODAsIDQ0M107' \
+  'Cndpc3Aub3B0aW9ucy5hbGxvd19kaXJlY3RfaXAgPSBmYWxzZTsKd2lzcC5vcHRpb25zLmFsbG93' \
+  'X3VkcF9zdHJlYW1zID0gZmFsc2U7Cndpc3Aub3B0aW9ucy5zdHJlYW1fbGltaXRfdG90YWwgPSA2' \
+  'NDsKCmNvbnN0IHNlcnZlciA9IGh0dHAuY3JlYXRlU2VydmVyKChyZXEsIHJlcykgPT4gewogIHJl' \
+  'cy53cml0ZUhlYWQoMjAwLCB7ICJDb250ZW50LVR5cGUiOiAidGV4dC9wbGFpbjsgY2hhcnNldD11' \
+  'dGYtOCIgfSk7CiAgcmVzLmVuZCgiR2VvbWV0cnkgRGFzaCBXaXNwIHJlbGF5IGlzIHJ1bm5pbmcu' \
+  'XG4iKTsKfSk7CnNlcnZlci5vbigidXBncmFkZSIsIChyZXEsIHNvY2tldCwgaGVhZCkgPT4gd2lz' \
+  'cC5yb3V0ZVJlcXVlc3QocmVxLCBzb2NrZXQsIGhlYWQpKTsKY29uc3QgcG9ydCA9IE51bWJlcihw' \
+  'cm9jZXNzLmVudi5QT1JUKSB8fCAxMDAwMDsKc2VydmVyLmxpc3Rlbihwb3J0LCAiMC4wLjAuMCIs' \
+  'ICgpID0+IGNvbnNvbGUubG9nKGBXaXNwIHJlbGF5IGxpc3RlbmluZyBvbiBwb3J0ICR7cG9ydH1g' \
+  'KSk7Cg==' \
+  | base64 -d > server.mjs
+EXPOSE 10000
+USER node
+CMD ["node", "server.mjs"]
